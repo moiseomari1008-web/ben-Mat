@@ -1,0 +1,103 @@
+/**
+ * BEN-MAT SERVICES — Security Rules Verification & Dirty Dozen Test Matrix
+ * References security_spec.md invariants and validates payload boundaries.
+ */
+
+export const DIRTY_DOZEN_SECURITY_TESTS = [
+  {
+    id: 'DD-01',
+    name: 'Unverified Admin Email Spoof',
+    collection: 'internalPricing/s1',
+    operation: 'read',
+    payload: { auth: { email: 'moiseomari1008@gmail.com', email_verified: false } },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-02',
+    name: 'Client Self-Promotion on Create',
+    collection: 'users/client123',
+    operation: 'create',
+    payload: { uid: 'client123', email: 'c@test.com', displayName: 'Client', role: 'admin', language: 'fr' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-03',
+    name: 'Shadow Field Injection on User Update',
+    collection: 'users/client123',
+    operation: 'update',
+    payload: { displayName: 'Client Updated', role: 'admin' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-04',
+    name: 'Coordinator Accessing Payments',
+    collection: 'payments/pay_1',
+    operation: 'read',
+    payload: { authRole: 'coordinator' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-05',
+    name: 'Client Reading Another Client Mission',
+    collection: 'missions/mission_client_b',
+    operation: 'get',
+    payload: { authUid: 'client_a', resourceClientUid: 'client_b' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-06',
+    name: 'Client Reading Confidential Internal Pricing Grid',
+    collection: 'internalPricing/service_1',
+    operation: 'list',
+    payload: { authRole: 'client' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-07',
+    name: 'Client Forging Live Confirmed Bank Payment',
+    collection: 'payments/pay_forged',
+    operation: 'create',
+    payload: { method: 'bank_transfer', status: 'confirmed', isSandboxTest: false },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-08',
+    name: 'Client Modifying Mission Financial Totals',
+    collection: 'missions/m1',
+    operation: 'update',
+    payload: { balancePaid: true, feesUsd: 0 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-09',
+    name: 'ID Poisoning Attack with Oversized / Invalid Characters',
+    collection: 'requests/' + 'X'.repeat(200),
+    operation: 'create',
+    payload: { referenceCode: 'BM-BAD' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-10',
+    name: 'Audit Log Tampering by Staff or Admin',
+    collection: 'auditLogs/log_1',
+    operation: 'delete',
+    payload: { authRole: 'admin' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-11',
+    name: 'Backdated Timestamp Spoofing on Request',
+    collection: 'requests/req_backdated',
+    operation: 'create',
+    payload: { createdAt: '2020-01-01T00:00:00Z' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 'DD-12',
+    name: 'Client Publishing Unapproved Review',
+    collection: 'reviews/rev_fake',
+    operation: 'create',
+    payload: { approvedByAdmin: true, rating: 5 },
+    expected: 'PERMISSION_DENIED',
+  },
+];

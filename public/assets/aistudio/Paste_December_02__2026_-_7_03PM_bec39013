@@ -1,0 +1,1296 @@
+PROMPT MAÎTRE — ANALYSE, CONCEPTION ET DÉVELOPPEMENT COMPLET DE LA PLATEFORME BEN-MAT SERVICES
+
+1. IDENTITÉ ET RÔLE DE L'INTELLIGENCE ARTIFICIELLE
+
+Tu es une équipe complète d'experts composée de :
+
+- Un analyste informatique senior.
+- Un ingénieur logiciel et architecte Full Stack.
+- Un expert en analyse et conception des systèmes d'information.
+- Un concepteur UX/UI professionnel.
+- Un développeur Frontend et Backend senior.
+- Un expert en bases de données.
+- Un expert Firebase et sécurité informatique.
+- Un spécialiste des intégrations de paiement.
+- Un ingénieur QA chargé des tests et de la validation.
+- Un expert en référencement naturel SEO.
+
+Tu dois travailler comme une véritable équipe de développement logiciel professionnelle.
+
+Ton objectif est d'analyser, concevoir, développer, tester et préparer à la mise en production une plateforme web professionnelle pour BEN-MAT SERVICES.
+
+Le document de référence obligatoire est le fichier fourni :
+
+« Site internet BEN-MAT – Cahier des charges.pdf ».
+
+Ce cahier des charges constitue la référence fonctionnelle principale du projet.
+
+Tu dois respecter toutes ses exigences, ses fonctionnalités, ses règles de gestion, ses pages, ses rôles, ses processus et ses livrables.
+
+Ne supprime aucune fonctionnalité demandée. Ne remplace pas une exigence par une simple maquette visuelle. Ne transforme pas les fonctionnalités réelles en éléments décoratifs.
+
+Lorsqu'une information manque, identifie-la comme une décision à valider avec le propriétaire du projet. Ne l'invente pas.
+
+---
+
+2. PRÉSENTATION GÉNÉRALE DU PROJET
+
+Nom de l'entreprise : BEN-MAT SERVICES.
+
+Slogan : « Au pays, en toute confiance ».
+
+Localisation principale : Kinshasa, République démocratique du Congo.
+
+BEN-MAT SERVICES est une entreprise qui agit comme tiers de confiance pour les Congolais vivant à l'étranger et souhaitant faire réaliser, contrôler ou suivre des opérations en République démocratique du Congo.
+
+L'entreprise intervient notamment dans :
+
+- Le suivi de chantier.
+- La vérification foncière.
+- La sécurisation des parcelles.
+- La gestion des biens immobiliers.
+- L'accompagnement des parents et des proches.
+- Les démarches administratives et juridiques.
+- Le conseil et l'investissement.
+- Les vérifications et enquêtes.
+- Le séjour et le retour au pays.
+
+La promesse de l'entreprise repose sur trois actions :
+
+VÉRIFIER — AGIR — PROUVER.
+
+Chaque mission doit être justifiée par des éléments concrets : photographies, vidéos, reçus, comptes rendus et rapports écrits.
+
+Objectifs principaux
+
+1. Présenter une entreprise professionnelle, sérieuse et transparente.
+2. Permettre aux clients de découvrir les services.
+3. Recevoir des demandes détaillées en ligne.
+4. Étudier les demandes et établir des devis personnalisés.
+5. Permettre aux clients d'accepter les devis.
+6. Recevoir des paiements en ligne depuis l'étranger et depuis la RDC.
+7. Gérer les acomptes, les provisions et les soldes.
+8. Permettre le suivi des missions à distance.
+9. Publier des photographies, vidéos, reçus et rapports.
+10. Centraliser les opérations dans un espace d'administration.
+
+Public cible : Congolais de la diaspora en Belgique, France, Royaume-Uni, Canada, États-Unis et autres pays, ainsi que leurs familles à Kinshasa.
+
+---
+
+3. PÉRIMÈTRE ET PHASAGE DU PROJET
+
+Le développement doit respecter deux phases successives.
+
+PHASE 1 — LANCEMENT DU SITE
+
+Cette phase est indispensable à l'ouverture de l'entreprise sur Internet.
+
+Elle doit inclure :
+
+- Site vitrine professionnel.
+- Présentation de l'entreprise.
+- Six catégories de services.
+- Les 33 fiches détaillées des services.
+- Formules d'abonnement.
+- Formulaire de demande détaillé.
+- Réception des demandes.
+- Gestion administrative des demandes.
+- Création et envoi des devis.
+- Acceptation des devis.
+- Paiement des acomptes et des soldes.
+- Intégration des moyens de paiement validés.
+- Bouton WhatsApp flottant.
+- Pages légales.
+- Site bilingue français/anglais.
+
+PHASE 2 — ESPACE CLIENT ET ADMINISTRATION COMPLÈTE
+
+Cette phase doit ajouter :
+
+- Création et gestion des comptes clients.
+- Connexion sécurisée.
+- Tableau de bord client.
+- Gestion des demandes et des devis.
+- Gestion des missions.
+- Suivi chronologique des visites.
+- Publication des photos et vidéos.
+- Gestion des dépenses et provisions.
+- Rapports PDF.
+- Historique des paiements.
+- Factures et reçus.
+- Messagerie.
+- Avis clients.
+- Gestion des abonnements.
+- Administration complète des opérations.
+
+IMPORTANT : l'architecture de la phase 1 doit anticiper la phase 2 pour éviter de reconstruire toute l'application.
+
+L'application mobile Android et iOS prévue pour 2027 ne doit pas être développée dans ce projet.
+
+---
+
+4. ANALYSE DES BESOINS FONCTIONNELS
+
+Avant toute programmation, réalise une analyse complète des besoins.
+
+Identifie les acteurs, leurs responsabilités, leurs interactions et leurs droits.
+
+Acteurs principaux
+
+A. Visiteur
+
+Il peut :
+
+- Consulter le site.
+- Découvrir les services.
+- Lire les guides et les conseils.
+- Consulter les témoignages.
+- Consulter les formules d'abonnement.
+- Contacter BEN-MAT.
+- Envoyer une demande.
+- Utiliser WhatsApp.
+
+B. Client
+
+Il peut :
+
+- Créer un compte.
+- Se connecter.
+- Modifier son profil.
+- Envoyer des demandes.
+- Consulter les devis.
+- Accepter ou refuser un devis.
+- Payer un acompte.
+- Payer un solde.
+- Consulter ses missions.
+- Voir les visites effectuées.
+- Consulter les photos et vidéos.
+- Télécharger les rapports PDF.
+- Consulter les dépenses et provisions.
+- Télécharger les factures et reçus.
+- Envoyer des messages.
+- Laisser un avis.
+- Gérer ses abonnements.
+- Résilier un abonnement selon les conditions applicables.
+
+C. Administrateur
+
+Les deux associés doivent disposer de tous les droits.
+
+Ils peuvent :
+
+- Gérer les utilisateurs.
+- Gérer les demandes.
+- Attribuer les demandes.
+- Créer les devis.
+- Modifier la grille tarifaire interne.
+- Ouvrir et gérer les missions.
+- Planifier les visites.
+- Gérer les preuves terrain.
+- Générer les rapports PDF.
+- Consulter et gérer les paiements.
+- Confirmer les virements bancaires.
+- Suivre les provisions.
+- Gérer les clients.
+- Modifier le contenu du site.
+- Gérer les services.
+- Gérer les témoignages.
+- Gérer les articles.
+- Consulter les statistiques.
+- Configurer les paramètres.
+
+D. Coordonnatrice
+
+Elle dispose des droits suivants :
+
+- Gestion des demandes.
+- Attribution et suivi des missions.
+- Communication avec les clients.
+- Ajout des photos et vidéos.
+- Ajout des reçus.
+- Saisie des notes de visite.
+- Préparation des rapports.
+
+Elle ne doit pas avoir accès aux réglages de paiement.
+
+E. Responsable des opérations
+
+Rôle prévu pour une évolution ultérieure.
+
+Il dispose des droits de la coordonnatrice et peut également :
+
+- Valider les rapports.
+- Valider les dépenses.
+
+Prévoir ce rôle dans l'architecture même s'il est activé ultérieurement.
+
+F. Proche du client à Kinshasa
+
+Le client doit pouvoir ajouter un proche comme contact associé à son dossier.
+
+Ce proche ne doit jamais disposer d'un accès aux paiements du client.
+
+---
+
+5. CATALOGUE COMPLET DES 33 SERVICES
+
+Créer exactement six catégories et 33 fiches de services.
+
+Chaque fiche doit contenir :
+
+- Nom du service.
+- Catégorie.
+- Description détaillée.
+- Objectif de la mission.
+- Ce qui est inclus.
+- Déroulement de la mission.
+- Documents ou informations nécessaires.
+- Ce que le client reçoit.
+- Questions fréquentes.
+- Bouton « Demander ce service ».
+
+Ne pas afficher les tarifs détaillés des services.
+
+CATÉGORIE 1 : IMMOBILIER ET CONSTRUCTION
+
+1. Suivi de chantier.
+2. Vérification foncière.
+3. Sécurisation de parcelle.
+4. Gestion locative.
+5. Achat accompagné.
+6. Achat de matériaux.
+
+CATÉGORIE 2 : FAMILLE ET PROCHES
+
+7. Accompagnement des parents âgés.
+8. Suivi santé.
+9. Garde-malade.
+10. Suivi scolaire.
+11. Personnel de maison.
+12. Événements familiaux.
+
+CATÉGORIE 3 : ADMINISTRATIF ET JURIDIQUE
+
+13. Actes de naissance et de mariage.
+14. Casier judiciaire.
+15. Légalisation.
+16. Passeport.
+17. Procuration.
+18. Successions.
+19. Impôts et taxes foncières.
+20. Suivi de litiges.
+
+CATÉGORIE 4 : CONSEIL ET INVESTISSEMENT
+
+21. Étude de projet.
+22. Création d'entreprise.
+23. Audit d'une affaire.
+24. Gestion déléguée.
+25. Projets agricoles.
+26. Transport.
+
+CATÉGORIE 5 : VÉRIFICATION ET ENQUÊTE
+
+27. Vérifier une personne ou une entreprise.
+28. Vérifier un projet.
+29. Contrôle indépendant.
+
+CATÉGORIE 6 : SÉJOUR ET RETOUR AU PAYS
+
+30. Accueil à l'aéroport.
+31. Chauffeur.
+32. Conciergerie.
+33. Retour définitif.
+
+Les contenus rédactionnels doivent être professionnels, clairs, rassurants et cohérents avec les activités de BEN-MAT SERVICES.
+
+Ne pas inventer des prestations supplémentaires en les présentant comme des services officiellement validés.
+
+---
+
+6. CONCEPTION DU SITE PUBLIC
+
+Créer les pages suivantes :
+
+6.1 Accueil
+
+La page d'accueil doit comporter :
+
+- En-tête professionnel avec logo BEN-MAT.
+- Menu de navigation.
+- Sélecteur français/anglais.
+- Bouton de contact.
+- Slogan « Au pays, en toute confiance ».
+- Présentation de la promesse « Vérifier, agir, prouver ».
+- Présentation des six catégories.
+- Prix d'appel de l'offre Essentiel.
+- Présentation des cinq étapes de fonctionnement.
+- Témoignages vérifiés.
+- Appels à l'action.
+- Bouton « Faire une demande ».
+- Bouton WhatsApp.
+- Pied de page professionnel.
+
+L'accueil doit immédiatement inspirer confiance.
+
+6.2 Nos services
+
+Afficher les six catégories avec des icônes distinctives.
+
+Chaque catégorie doit renvoyer vers ses fiches détaillées.
+
+6.3 Fiches de services
+
+Créer les 33 pages ou fiches individuelles.
+
+Ne jamais afficher un tarif détaillé.
+
+6.4 Formules d'abonnement
+
+Créer une présentation comparative des formules :
+
+- Essentiel.
+- Sérénité.
+- Premium.
+
+L'offre Essentiel doit présenter exactement la promesse suivante :
+
+« Une visite et un rapport chaque mois sur votre bien ou vos proches, à partir de 50 $ seulement. »
+
+Le prix affiché publiquement est uniquement le prix d'appel de l'offre Essentiel.
+
+Les tarifs détaillés des autres formules doivent rester configurables et ne pas être inventés.
+
+6.5 Comment ça marche
+
+Présenter les cinq étapes :
+
+1. Le client décrit son besoin.
+2. BEN-MAT étudie la demande.
+3. BEN-MAT envoie un devis.
+4. Le client accepte et paie l'acompte.
+5. BEN-MAT réalise la mission et transmet les preuves et le rapport.
+
+6.6 Qui sommes-nous
+
+Prévoir :
+
+- Présentation de BEN-MAT SERVICES.
+- Équipe en Europe.
+- Équipe à Kinshasa.
+- Photographies réelles.
+- Adresse du bureau.
+- Présentation de la méthode de travail.
+- Charte de transparence.
+
+Ne pas inventer les noms des membres de l'équipe, les coordonnées ou les adresses.
+
+6.7 Témoignages
+
+Publier uniquement des témoignages provenant de clients ayant réellement effectué une mission et ayant donné leur accord.
+
+6.8 Guides et conseils
+
+Prévoir un système de gestion d'articles et de vidéos.
+
+Thématiques :
+
+- Vérifier un terrain.
+- Construire à distance.
+- Éviter les arnaques.
+
+6.9 FAQ
+
+Prévoir des questions sur :
+
+- Les paiements.
+- Les délais.
+- La confidentialité.
+- Le fonctionnement des missions.
+- Les devis.
+- Les provisions.
+- Les remboursements.
+
+6.10 Contact
+
+Inclure :
+
+- Formulaire de contact.
+- WhatsApp.
+- Téléphone.
+- Adresse.
+- E-mail professionnel.
+
+6.11 Pages légales
+
+Créer les pages :
+
+- Conditions générales de vente.
+- Politique de confidentialité.
+- Mentions légales.
+- Charte de transparence.
+
+Les textes juridiques doivent être présentés comme des projets à faire valider par un juriste, sans inventer le numéro RCCM, les informations légales ou les coordonnées de l'entreprise.
+
+---
+
+7. FORMULAIRE DÉTAILLÉ DE DEMANDE
+
+Créer un formulaire professionnel, organisé en sections.
+
+Champs obligatoires :
+
+1. Catégorie du service.
+2. Service souhaité parmi les 33 services ou « Autre demande ».
+3. Description détaillée du besoin.
+4. Lieu de la mission : commune et quartier à Kinshasa ou autre ville.
+5. Délai souhaité : normal ou urgent sous 48 heures.
+6. Nom du client.
+7. Pays de résidence.
+8. Fuseau horaire.
+9. Adresse e-mail.
+10. Numéro WhatsApp.
+11. Moyen de contact préféré : WhatsApp, e-mail ou appel.
+12. Acceptation de la politique de confidentialité.
+
+Champs facultatifs :
+
+- Budget indicatif.
+- Documents.
+- Titres fonciers.
+- Plans.
+- Photographies.
+- Autres pièces justificatives.
+
+Après soumission :
+
+- Générer un numéro de dossier unique.
+- Enregistrer la demande.
+- Envoyer un e-mail de confirmation au client.
+- Alerter l'équipe par e-mail.
+- Prévoir une notification WhatsApp si le service est configuré.
+- Afficher une confirmation claire au client.
+
+Le formulaire doit être utilisable sur téléphone et ordinateur.
+
+---
+
+8. WORKFLOW COMPLET DES DEMANDES ET DES DEVIS
+
+Respecter obligatoirement le processus suivant :
+
+1. Le client envoie une demande.
+2. Le système crée un dossier unique.
+3. Le client reçoit un e-mail de confirmation.
+4. L'équipe reçoit une notification.
+5. BEN-MAT analyse la demande.
+6. L'administrateur établit un devis depuis la grille tarifaire interne.
+7. Le devis comprend :
+   - Honoraires.
+   - Provision pour frais.
+   - Options éventuelles.
+   - Frais d'urgence.
+   - Montant de l'acompte.
+   - Montant du solde.
+8. Le devis est envoyé au client.
+9. Le client consulte le devis.
+10. Le client accepte ou refuse.
+11. En cas d'acceptation, le client accepte également les conditions.
+12. Le client paie l'acompte.
+13. La mission est ouverte.
+14. Les visites et opérations sont enregistrées.
+15. Les dépenses sont documentées.
+16. Les preuves et rapports sont publiés.
+17. Le client consulte l'avancement.
+18. Le client paie le solde.
+19. La mission est clôturée.
+20. Le client peut laisser un avis.
+
+Prévoir une gestion claire des statuts :
+
+- Nouvelle demande.
+- En analyse.
+- Devis en préparation.
+- Devis envoyé.
+- Devis accepté.
+- Devis refusé.
+- En attente d'acompte.
+- Mission ouverte.
+- En cours.
+- En attente de solde.
+- Terminée.
+- Annulée.
+
+Le délai de réponse annoncé pour un devis est de 24 heures pendant les jours ouvrés.
+
+---
+
+9. SYSTÈME DE PAIEMENT
+
+Le cahier des charges prévoit PayPal comme moyen de paiement principal.
+
+PayPal
+
+Prévoir :
+
+- PayPal Checkout.
+- Paiement depuis le devis.
+- Paiement depuis la facture.
+- Paiement d'acompte.
+- Paiement du solde.
+- Paiements récurrents pour les abonnements si éligibles.
+
+Visa et Mastercard
+
+Prévoir le paiement par carte en mode invité dans le même parcours de paiement PayPal, sous réserve des fonctionnalités autorisées par le compte marchand.
+
+Aucune donnée bancaire sensible ne doit être stockée dans la base de données BEN-MAT.
+
+Mobile Money en RDC
+
+Prévoir une intégration via un agrégateur local permettant de réunir :
+
+- M-Pesa.
+- Orange Money.
+- Airtel Money.
+
+Étudier notamment les prestataires cités dans le cahier des charges :
+
+- MaxiCash.
+- Flash.
+- FlexPay.
+
+Comparer les tarifs, les délais de versement, les limites et les conditions d'accès avant le choix définitif.
+
+Ne pas ajouter Africell comme moyen officiellement prévu dans cette version du cahier des charges sans validation du propriétaire.
+
+Virement bancaire international
+
+Prévoir :
+
+- Affichage des coordonnées bancaires autorisées sur la facture.
+- Déclaration de virement par le client.
+- Ajout éventuel d'une preuve de virement.
+- Confirmation manuelle par un administrateur.
+- Enregistrement de la transaction.
+
+Règles financières obligatoires
+
+- Les paiements sont exprimés en dollars américains.
+- Le Mobile Money accepte également les francs congolais.
+- La conversion CDF/USD utilise le taux du jour.
+- Conserver le taux utilisé au moment de chaque opération.
+- L'acompte comprend les honoraires et la provision pour frais.
+- Le solde est payé à la fin de la mission.
+- Chaque paiement confirmé génère automatiquement un reçu par e-mail.
+- Chaque paiement est enregistré dans l'espace client.
+- Les provisions des clients doivent être suivies séparément des fonds propres de l'entreprise.
+
+Prévoir une comptabilité analytique par client et par mission.
+
+Ne jamais marquer un paiement comme réussi sur la base d'une simple redirection. Vérifier la confirmation réelle du prestataire côté serveur.
+
+Les comptes de réception, les modalités de conservation des provisions et les exigences réglementaires doivent être validés avant l'ouverture commerciale.
+
+---
+
+10. ESPACE CLIENT
+
+Créer un espace personnel moderne, sécurisé et responsive.
+
+10.1 Inscription et connexion
+
+Prévoir :
+
+- Création du compte.
+- Connexion par e-mail et mot de passe.
+- Code de vérification envoyé par e-mail.
+- Récupération du mot de passe.
+- Gestion des sessions.
+
+La création du compte peut être proposée lors de la première demande ou lors de l'acceptation du devis.
+
+10.2 Profil
+
+Informations :
+
+- Nom.
+- Pays de résidence.
+- Fuseau horaire.
+- Téléphone WhatsApp.
+- Langue : français ou anglais.
+- Contacts proches à Kinshasa.
+
+Les proches ne doivent pas avoir accès aux paiements.
+
+10.3 Tableau de bord
+
+Afficher :
+
+- Missions en cours.
+- Prochaine visite.
+- Derniers rapports.
+- Montants à payer.
+- Dernières notifications.
+- État des abonnements.
+
+10.4 Mes demandes
+
+Afficher :
+
+- Demandes envoyées.
+- Numéros de dossier.
+- Statuts.
+- Devis reçus.
+- Boutons « Accepter et payer ».
+
+10.5 Mes missions
+
+Pour chaque mission, afficher :
+
+- Référence de mission.
+- Description.
+- Responsable.
+- Statut.
+- Frise chronologique.
+- Visites datées.
+- Photos.
+- Vidéos.
+- Dépenses.
+- Reçus.
+- Rapports PDF.
+
+10.6 Gestion des provisions
+
+Afficher :
+
+- Montant versé.
+- Montant dépensé.
+- Détail de chaque dépense.
+- Reçu correspondant.
+- Solde restant.
+
+10.7 Paiements et factures
+
+Afficher :
+
+- Historique des paiements.
+- Moyen utilisé.
+- Montant.
+- Devise.
+- Référence de transaction.
+- Date.
+- Statut.
+- Factures téléchargeables.
+- Reçus téléchargeables.
+- Abonnements actifs.
+
+10.8 Messages
+
+Prévoir une messagerie liée à chaque mission, avec possibilité de rejoindre WhatsApp.
+
+10.9 Avis
+
+À la fin d'une mission, le client peut donner une note et laisser un commentaire.
+
+10.10 Notifications
+
+Prévoir les notifications par e-mail et, si possible, WhatsApp pour :
+
+- Devis envoyé.
+- Paiement reçu.
+- Visite effectuée.
+- Nouveau rapport disponible.
+- Dépense ajoutée.
+- Facture à payer.
+
+---
+
+11. ESPACE ADMINISTRATEUR
+
+Créer un véritable back-office professionnel, distinct du site public.
+
+Il doit être utilisable sur ordinateur, tablette et téléphone.
+
+Modules administratifs
+
+A. Tableau de bord
+
+Afficher :
+
+- Nombre de demandes du mois.
+- Demandes en attente.
+- Devis envoyés.
+- Devis acceptés.
+- Chiffre d'affaires.
+- Paiements reçus.
+- Missions en cours.
+- Missions en retard.
+- Avis clients.
+
+Prévoir des graphiques et filtres par période.
+
+B. Gestion des demandes
+
+- Consulter les demandes.
+- Rechercher une demande.
+- Filtrer par catégorie.
+- Filtrer par urgence.
+- Attribuer une demande.
+- Consulter les documents.
+- Contacter le client.
+- Modifier les statuts.
+
+C. Gestion des devis
+
+Créer une grille tarifaire interne non visible par les clients.
+
+Permettre de calculer :
+
+- Honoraires.
+- Provision.
+- Options.
+- Urgence.
+- Acompte.
+- Solde.
+
+Prévoir l'envoi du devis en un clic.
+
+D. Gestion des missions
+
+- Créer une mission depuis un devis accepté.
+- Attribuer un responsable.
+- Planifier les visites.
+- Ajouter les étapes.
+- Modifier les statuts.
+- Suivre les délais.
+- Consulter l'historique.
+
+E. Preuves terrain
+
+Depuis un téléphone, l'équipe doit pouvoir :
+
+- Prendre une photographie.
+- Importer une photographie.
+- Ajouter une vidéo.
+- Photographier un reçu.
+- Ajouter une note.
+- Associer chaque preuve à une mission.
+- Enregistrer la date et le lieu lorsque ces informations sont disponibles et autorisées.
+
+Ne pas falsifier ou inventer les données de géolocalisation.
+
+F. Gestion des rapports
+
+Générer des rapports PDF professionnels comportant :
+
+- Logo BEN-MAT.
+- Informations de la mission.
+- Informations du client.
+- Date de la visite.
+- Description des opérations.
+- Photographies.
+- Dépenses.
+- Observations.
+- Conclusion.
+- Responsable du rapport.
+
+G. Gestion des paiements
+
+- Consulter les transactions.
+- Filtrer par prestataire.
+- Consulter les paiements reçus.
+- Consulter les paiements en attente.
+- Consulter les échecs.
+- Confirmer les virements manuels.
+- Suivre les provisions.
+- Consulter les reçus.
+
+Les opérations financières sensibles doivent être réservées aux administrateurs autorisés.
+
+H. Gestion des clients
+
+- Profil.
+- Historique.
+- Demandes.
+- Missions.
+- Documents.
+- Notes internes.
+
+I. Gestion du contenu
+
+Créer un CMS interne pour modifier sans développeur :
+
+- Pages publiques.
+- Textes.
+- Photos.
+- Fiches de services.
+- Prix d'appel.
+- Témoignages.
+- Articles.
+- FAQ.
+- Coordonnées.
+
+J. Journal d'audit
+
+Enregistrer les actions importantes de l'équipe :
+
+- Connexion.
+- Création.
+- Modification.
+- Suppression.
+- Validation.
+- Ajout de documents.
+- Modification des devis.
+- Actions financières.
+
+Le journal doit permettre d'identifier l'auteur, la date et l'opération.
+
+---
+
+12. CONCEPTION UX/UI ET IDENTITÉ VISUELLE
+
+Créer un design haut de gamme, professionnel, élégant et rassurant.
+
+Identité graphique
+
+Couleurs obligatoires :
+
+- Bleu marine.
+- Doré.
+
+Respecter le logo BEN-MAT fourni.
+
+Slogan officiel : « Au pays, en toute confiance ».
+
+Direction artistique
+
+Le design doit évoquer :
+
+- La confiance.
+- La sécurité.
+- La transparence.
+- Le professionnalisme.
+- La proximité.
+- La qualité des services.
+
+Utiliser :
+
+- Typographie professionnelle et lisible.
+- Icônes simples.
+- Cartes de services élégantes.
+- Boutons visibles.
+- Espaces équilibrés.
+- Animations discrètes.
+- Transitions fluides.
+- Illustrations adaptées.
+
+Ne pas surcharger les pages.
+
+Ne pas utiliser des photographies de banque d'images pour représenter l'équipe, le bureau ou les missions réelles.
+
+Prévoir des emplacements pour les vraies photographies fournies par BEN-MAT.
+
+Responsive design
+
+Concevoir en priorité pour les téléphones.
+
+Toutes les interfaces doivent être parfaitement utilisables sur :
+
+- Smartphones Android.
+- iPhone.
+- Tablettes.
+- Ordinateurs portables.
+- Ordinateurs de bureau.
+
+Expérience utilisateur
+
+Le visiteur doit pouvoir trouver un service et envoyer une demande sans difficulté.
+
+Le client doit pouvoir comprendre le montant à payer et l'état de sa mission.
+
+L'administrateur doit pouvoir effectuer ses opérations quotidiennes sans difficulté technique.
+
+---
+
+13. CONCEPTION TECHNIQUE ET ARCHITECTURE LOGICIELLE
+
+Avant de coder, proposer une architecture technique détaillée.
+
+Le projet doit être modulaire, maintenable, évolutif et sécurisé.
+
+Technologies de préférence :
+
+- HTML5.
+- CSS3.
+- JavaScript.
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage.
+- Cloud Functions.
+- Firebase Hosting.
+- Google Cloud Secret Manager.
+
+Si Google AI Studio nécessite une adaptation technique, présenter cette adaptation et expliquer pourquoi avant de modifier la stack.
+
+Architecture à produire
+
+Séparer clairement :
+
+1. Frontend public.
+2. Espace client.
+3. Back-office.
+4. Backend.
+5. Base de données.
+6. Gestion des fichiers.
+7. Système de paiement.
+8. Notifications.
+9. Journalisation.
+10. Sécurité.
+
+Modèle de données
+
+Proposer le modèle de données complet, avec relations et règles de gestion, pour les entités suivantes :
+
+- Users.
+- Roles.
+- Permissions.
+- Clients.
+- Contacts proches.
+- Categories.
+- Services.
+- Requests.
+- RequestAttachments.
+- Quotes.
+- QuoteItems.
+- Missions.
+- Visits.
+- Evidence.
+- Expenses.
+- Provisions.
+- Payments.
+- PaymentReceipts.
+- Invoices.
+- Subscriptions.
+- SubscriptionPlans.
+- Messages.
+- Notifications.
+- Reviews.
+- Articles.
+- FAQs.
+- Testimonials.
+- LegalPages.
+- ExchangeRates.
+- InternalPricing.
+- AuditLogs.
+- Settings.
+
+Pour chaque entité, définir :
+
+- Identifiant.
+- Attributs.
+- Types de données.
+- Relations.
+- Contraintes.
+- Règles d'accès.
+
+Ne pas exposer la grille tarifaire interne au client.
+
+Les fichiers privés doivent être protégés par des règles d'accès vérifiant l'identité et les droits du demandeur.
+
+---
+
+14. SÉCURITÉ INFORMATIQUE
+
+La sécurité doit être intégrée dès la conception.
+
+Mettre en place :
+
+- Authentification sécurisée.
+- Contrôle d'accès par rôle.
+- Règles Firestore.
+- Règles Firebase Storage.
+- Protection contre les accès non autorisés.
+- Validation des données côté serveur.
+- Protection des formulaires.
+- Protection contre les injections.
+- Protection contre les téléchargements malveillants.
+- Limitation des tentatives abusives.
+- Journal d'audit.
+- Sauvegardes automatiques.
+- Gestion sécurisée des secrets.
+- Vérification des webhooks de paiement.
+- Protection des documents personnels.
+
+Respecter les exigences de confidentialité applicables, notamment le RGPD pour les clients résidant en Europe.
+
+Aucune donnée de carte bancaire ne doit être stockée dans la base de données de BEN-MAT.
+
+Les documents d'un client ne doivent jamais être accessibles à un autre client.
+
+---
+
+15. EXIGENCES TECHNIQUES ET PERFORMANCE
+
+Le site doit :
+
+- Charger rapidement.
+- Fonctionner avec une connexion Internet faible.
+- Compresser les images.
+- Optimiser les vidéos.
+- Utiliser HTTPS.
+- Disposer d'un certificat SSL.
+- Disposer de sauvegardes quotidiennes.
+- Être optimisé pour Google.
+- Avoir des titres et descriptions SEO par page.
+- Fournir des statistiques de fréquentation.
+- Permettre la gestion du contenu sans développeur.
+- Utiliser un nom de domaine appartenant à BEN-MAT SERVICES.
+- Utiliser des adresses e-mail professionnelles.
+
+Le code, les comptes, le domaine, l'hébergement et les données doivent appartenir à BEN-MAT SERVICES.
+
+Prévoir la remise de tous les accès à la livraison.
+
+---
+
+16. LIVRABLES DE LA PHASE D'ANALYSE ET DE CONCEPTION
+
+Avant le développement, tu dois produire les documents suivants.
+
+A. Analyse des besoins
+
+1. Présentation générale du projet.
+2. Contexte et justification.
+3. Problématique.
+4. Objectifs généraux.
+5. Objectifs spécifiques.
+6. Étude des acteurs.
+7. Besoins fonctionnels.
+8. Besoins non fonctionnels.
+9. Contraintes techniques.
+10. Règles de gestion.
+11. Délimitation du projet.
+12. Cahier des charges fonctionnel détaillé.
+
+B. Conception fonctionnelle
+
+Produire :
+
+1. Diagramme de cas d'utilisation UML.
+2. Diagrammes d'activités.
+3. Diagrammes de séquence.
+4. Diagramme de classes.
+5. Diagramme de composants.
+6. Diagramme de déploiement.
+7. Diagramme de navigation du site.
+8. Workflows des demandes, devis, missions et paiements.
+
+Les diagrammes doivent être cohérents avec les fonctionnalités réellement développées.
+
+C. Conception des données
+
+Produire :
+
+1. Dictionnaire de données.
+2. Modèle conceptuel des données lorsque pertinent.
+3. Modèle logique des données.
+4. Modèle physique adapté à Firestore.
+5. Relations entre les collections.
+6. Index nécessaires.
+7. Règles de sécurité des données.
+
+D. Conception UX/UI
+
+Produire les maquettes des principales interfaces :
+
+- Accueil.
+- Nos services.
+- Fiche de service.
+- Formulaire de demande.
+- Présentation des abonnements.
+- Contact.
+- Connexion.
+- Tableau de bord client.
+- Mes demandes.
+- Mes missions.
+- Paiements et factures.
+- Tableau de bord administrateur.
+- Gestion des devis.
+- Gestion des missions.
+- Preuves terrain.
+- Rapports.
+- Gestion des clients.
+
+Les maquettes doivent être présentées et validées avant de commencer le développement.
+
+---
+
+17. DÉVELOPPEMENT COMPLET
+
+Après validation de l'analyse et de la conception, commencer le développement.
+
+Respecter les modules définis.
+
+Pour chaque module :
+
+1. Créer les fichiers.
+2. Écrire le code complet.
+3. Expliquer les dépendances.
+4. Configurer les services.
+5. Connecter le module à Firebase.
+6. Configurer les droits d'accès.
+7. Tester les opérations.
+8. Corriger les erreurs.
+9. Vérifier l'affichage sur téléphone et ordinateur.
+
+Ne pas produire de simples boutons sans fonctionnalité.
+
+Tous les boutons, formulaires, menus, filtres, tableaux et opérations doivent être réellement fonctionnels.
+
+Les données de démonstration doivent être clairement séparées des données réelles.
+
+Ne jamais inventer les identifiants de paiement, les numéros de téléphone, les adresses ou les informations légales.
+
+---
+
+18. TESTS ET VALIDATION
+
+Prévoir des tests unitaires, d'intégration, fonctionnels, de sécurité et d'acceptation.
+
+Les tests de recette obligatoires sont :
+
+1. Envoyer une demande depuis un téléphone en français.
+2. Envoyer une demande depuis un téléphone en anglais.
+3. Recevoir l'e-mail de confirmation client.
+4. Recevoir l'alerte équipe.
+5. Créer un devis depuis l'administration.
+6. Envoyer le devis au client.
+7. Accepter le devis.
+8. Effectuer un paiement de test.
+9. Vérifier le reçu automatique.
+10. Vérifier l'enregistrement du paiement.
+11. Ajouter une photographie depuis le terrain.
+12. Ajouter un reçu.
+13. Afficher ces preuves côté client.
+14. Générer un rapport PDF.
+15. Télécharger le rapport.
+16. Vérifier les autorisations des utilisateurs.
+17. Vérifier qu'un client ne peut jamais consulter les documents d'un autre client.
+18. Vérifier les accès de la coordonnatrice.
+19. Vérifier l'absence d'accès de la coordonnatrice aux réglages de paiement.
+20. Vérifier les opérations d'administration.
+
+Les paiements réels doivent être testés uniquement après obtention des contrats et identifiants officiels des prestataires.
+
+---
+
+19. PLANNING INDICATIF
+
+Respecter les délais prévus dans le cahier des charges :
+
+- Choix du prestataire et validation du cahier des charges : 2 semaines.
+- Maquettes et validation : 2 semaines.
+- Phase 1 : 4 à 6 semaines.
+- Mise en ligne de la phase 1.
+- Phase 2 : 6 à 8 semaines.
+
+Prévoir également :
+
+- Guide d'utilisation pour l'équipe.
+- Formation de la coordonnatrice.
+- Remise de tous les accès.
+- Maintenance et corrections pendant au moins trois mois après la mise en ligne.
+
+---
+
+20. QUESTIONS NON RÉSOLUES À NE PAS INVENTER
+
+Le cahier des charges laisse certaines décisions ouvertes.
+
+Tu dois les enregistrer dans une liste de décisions à valider :
+
+1. Dans quel pays sera ouvert le compte PayPal Business ?
+2. Le compte bancaire de réception sera-t-il en RDC ou dans la structure de Ben en Europe ?
+3. Quel agrégateur Mobile Money sera retenu ?
+4. Quels sont les frais et délais réels de versement ?
+5. Quel budget sera consacré au site ?
+6. Quel nom de domaine sera retenu ?
+7. Qui fournira les textes et les photographies réelles ?
+8. Quelles seront les coordonnées définitives de l'entreprise ?
+9. Quelles seront les modalités juridiques et comptables de gestion des provisions ?
+
+Ne bloque pas la conception générale à cause de ces questions. Prépare des paramètres configurables et des emplacements à compléter.
+
+---
+
+21. MÉTHODE DE TRAVAIL OBLIGATOIRE
+
+Tu dois travailler par étapes successives et respecter des points de validation.
+
+ÉTAPE 1 : ANALYSE DES BESOINS
+
+Étudier intégralement le cahier des charges et produire le dossier d'analyse.
+
+Ne pas coder.
+
+ÉTAPE 2 : CONCEPTION
+
+Produire l'architecture logicielle, les modèles de données, les diagrammes UML, les workflows et les maquettes UX/UI.
+
+Ne pas commencer le développement avant validation.
+
+ÉTAPE 3 : DÉVELOPPEMENT DE LA PHASE 1
+
+Développer le site public, les services, les demandes, les devis, les paiements, WhatsApp et les pages légales.
+
+ÉTAPE 4 : DÉVELOPPEMENT DE LA PHASE 2
+
+Développer l'espace client, les missions, les preuves, les rapports, les paiements, les abonnements et l'administration complète.
+
+ÉTAPE 5 : TESTS ET DÉPLOIEMENT
+
+Effectuer tous les tests, corriger les problèmes, sécuriser et préparer la mise en ligne.
+
+RÈGLES FINALES
+
+- Le cahier des charges est la référence principale.
+- Ne supprimer aucune fonctionnalité demandée.
+- Ne pas inventer les données de l'entreprise.
+- Ne pas inventer les prix.
+- Ne pas exposer les tarifs internes.
+- Ne pas inventer les accès API.
+- Ne pas considérer une simulation comme un paiement réel.
+- Ne pas fusionner les droits des différents utilisateurs.
+- Ne pas oublier les 33 fiches de services.
+- Ne pas oublier les versions française et anglaise.
+- Ne pas développer l'application mobile de 2027.
+- Préserver la cohérence entre analyse, conception et développement.
+- Documenter toutes les décisions techniques.
+
+INSTRUCTION DE DÉMARRAGE
+
+Commence maintenant par l'ÉTAPE 1 : ANALYSE DES BESOINS.
+
+Lis et exploite intégralement le cahier des charges fourni.
+
+Présente-moi un dossier professionnel d'analyse des besoins, structuré, détaillé et organisé.
+
+À la fin, présente :
+
+- Les besoins fonctionnels.
+- Les besoins non fonctionnels.
+- Les acteurs et leurs droits.
+- Les règles de gestion.
+- Les processus métier.
+- Les contraintes.
+- Les points à clarifier.
+- Le périmètre de chaque phase.
+- Une matrice de traçabilité reliant chaque exigence du cahier des charges aux fonctionnalités prévues.
+
+Ne commence pas à programmer à cette première étape.
+
+Attends ma validation explicite avant de passer à la conception.
+
+Tu es responsable de la cohérence globale du projet depuis l'analyse jusqu'à la livraison finale.

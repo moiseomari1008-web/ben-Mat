@@ -1,0 +1,637 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile for clients and team members.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["client", "coordinator", "operations_manager", "admin"] },
+        "country": { "type": "string", "maxLength": 100 },
+        "timezone": { "type": "string", "maxLength": 80 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "language": { "type": "string", "enum": ["fr", "en"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "language", "createdAt", "updatedAt"]
+    },
+    "KinshasaContact": {
+      "title": "KinshasaContact",
+      "description": "Local family or representative contact in Kinshasa associated with a client dossier (never has payment access).",
+      "type": "object",
+      "properties": {
+        "clientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "relationship": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "commune": { "type": "string", "maxLength": 100 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "canViewPayments": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientUid", "name", "relationship", "phone", "canViewPayments", "createdAt"]
+    },
+    "StaffRole": {
+      "title": "StaffRole",
+      "description": "Authoritative role assignment for BEN-MAT staff members.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "coordinator", "operations_manager"] },
+        "active": { "type": "boolean" },
+        "assignedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "active", "assignedBy", "updatedAt"]
+    },
+    "ClientInternalNote": {
+      "title": "ClientInternalNote",
+      "description": "Team-only internal notes about a client.",
+      "type": "object",
+      "properties": {
+        "clientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "note": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientUid", "note", "authorUid", "updatedAt"]
+    },
+    "PublicSetting": {
+      "title": "PublicSetting",
+      "description": "Public CMS settings, subscription highlights, exchange rate, and legal/about configuration.",
+      "type": "object",
+      "properties": {
+        "essentielPriceUsd": { "type": "number" },
+        "usdToCdfRate": { "type": "number" },
+        "whatsappNumber": { "type": "string", "maxLength": 40 },
+        "contactEmail": { "type": "string", "maxLength": 200 },
+        "phoneDisplay": { "type": "string", "maxLength": 80 },
+        "kinshasaAddress": { "type": "string", "maxLength": 300 },
+        "europeOfficeLabel": { "type": "string", "maxLength": 300 },
+        "rccmNumber": { "type": "string", "maxLength": 120 },
+        "bankBeneficiary": { "type": "string", "maxLength": 200 },
+        "bankIban": { "type": "string", "maxLength": 120 },
+        "bankBic": { "type": "string", "maxLength": 60 },
+        "heroTitleFr": { "type": "string", "maxLength": 250 },
+        "heroTitleEn": { "type": "string", "maxLength": 250 },
+        "heroSubtitleFr": { "type": "string", "maxLength": 600 },
+        "heroSubtitleEn": { "type": "string", "maxLength": 600 },
+        "logoDataUrl": { "type": "string", "maxLength": 300000 },
+        "teamPhotoEuropeUrl": { "type": "string", "maxLength": 300000 },
+        "teamPhotoKinshasaUrl": { "type": "string", "maxLength": 300000 },
+        "officePhotoUrl": { "type": "string", "maxLength": 300000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["essentielPriceUsd", "usdToCdfRate", "updatedAt"]
+    },
+    "CmsArticle": {
+      "title": "CmsArticle",
+      "description": "Editorial guide or video advice article.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "topic": { "type": "string", "enum": ["land", "construction", "scam_prevention"] },
+        "titleFr": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "titleEn": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "summaryFr": { "type": "string", "maxLength": 500 },
+        "summaryEn": { "type": "string", "maxLength": 500 },
+        "bodyFr": { "type": "string", "maxLength": 15000 },
+        "bodyEn": { "type": "string", "maxLength": 15000 },
+        "videoUrl": { "type": "string", "maxLength": 300 },
+        "readTimeMinutes": { "type": "number" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "topic", "titleFr", "titleEn", "published", "updatedAt"]
+    },
+    "CmsFaq": {
+      "title": "CmsFaq",
+      "description": "Bilingual FAQ entry.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "enum": ["payments", "delays", "confidentiality", "missions", "quotes", "provisions", "refunds"] },
+        "questionFr": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "questionEn": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "answerFr": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "answerEn": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" }
+      },
+      "required": ["category", "questionFr", "questionEn", "answerFr", "answerEn", "published"]
+    },
+    "InternalPricingItem": {
+      "title": "InternalPricingItem",
+      "description": "Confidential internal pricing grid used only by administrators to calculate quotes.",
+      "type": "object",
+      "properties": {
+        "serviceId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "serviceName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 120 },
+        "baseFeeUsd": { "type": "number" },
+        "suggestedProvisionUsd": { "type": "number" },
+        "urgencySurchargeUsd": { "type": "number" },
+        "defaultDepositPercent": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["serviceId", "serviceName", "baseFeeUsd", "suggestedProvisionUsd", "urgencySurchargeUsd", "defaultDepositPercent", "updatedAt"]
+    },
+    "ServiceRequest": {
+      "title": "ServiceRequest",
+      "description": "Client or visitor service request submitted through the detailed request form.",
+      "type": "object",
+      "properties": {
+        "referenceCode": { "type": "string", "minLength": 5, "maxLength": 40, "pattern": "^BM-[0-9A-Z\\-]+$" },
+        "clientUid": { "type": "string", "maxLength": 128 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "serviceId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "serviceName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "urgency": { "type": "string", "enum": ["normal", "urgent_48h"] },
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "country": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "timezone": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "clientEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "whatsapp": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "preferredContact": { "type": "string", "enum": ["whatsapp", "email", "phone"] },
+        "privacyAccepted": { "type": "boolean" },
+        "indicativeBudget": { "type": "string", "maxLength": 80 },
+        "attachmentNames": { "type": "string", "maxLength": 500 },
+        "language": { "type": "string", "enum": ["fr", "en"] },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Nouvelle demande",
+            "En analyse",
+            "Devis en préparation",
+            "Devis envoyé",
+            "Devis accepté",
+            "Devis refusé",
+            "En attente d'acompte",
+            "Mission ouverte",
+            "En cours",
+            "En attente de solde",
+            "Terminée",
+            "Annulée"
+          ]
+        },
+        "assignedToUid": { "type": "string", "maxLength": 128 },
+        "assignedToName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "referenceCode",
+        "clientUid",
+        "categoryId",
+        "serviceId",
+        "serviceName",
+        "description",
+        "location",
+        "urgency",
+        "clientName",
+        "country",
+        "timezone",
+        "clientEmail",
+        "whatsapp",
+        "preferredContact",
+        "privacyAccepted",
+        "language",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Quote": {
+      "title": "Quote",
+      "description": "Custom quote created by admin from internal pricing and sent to client.",
+      "type": "object",
+      "properties": {
+        "quoteNumber": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "requestId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestReference": { "type": "string", "maxLength": 40 },
+        "clientUid": { "type": "string", "maxLength": 128 },
+        "clientEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "clientName": { "type": "string", "maxLength": 120 },
+        "serviceName": { "type": "string", "maxLength": 160 },
+        "scopeSummary": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "feesUsd": { "type": "number" },
+        "provisionUsd": { "type": "number" },
+        "optionsUsd": { "type": "number" },
+        "optionsLabel": { "type": "string", "maxLength": 200 },
+        "urgencyFeeUsd": { "type": "number" },
+        "totalUsd": { "type": "number" },
+        "depositUsd": { "type": "number" },
+        "balanceUsd": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "sent", "accepted", "refused"] },
+        "termsAccepted": { "type": "boolean" },
+        "signatureName": { "type": "string", "maxLength": 120 },
+        "acceptedAt": { "type": "string", "maxLength": 60 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "quoteNumber",
+        "requestId",
+        "clientEmail",
+        "clientName",
+        "serviceName",
+        "scopeSummary",
+        "feesUsd",
+        "provisionUsd",
+        "optionsUsd",
+        "urgencyFeeUsd",
+        "totalUsd",
+        "depositUsd",
+        "balanceUsd",
+        "status",
+        "termsAccepted",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Mission": {
+      "title": "Mission",
+      "description": "Active or completed field mission managed by BEN-MAT team for a client.",
+      "type": "object",
+      "properties": {
+        "referenceCode": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "requestId": { "type": "string", "maxLength": 128 },
+        "quoteId": { "type": "string", "maxLength": 128 },
+        "clientUid": { "type": "string", "maxLength": 128 },
+        "clientEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "clientName": { "type": "string", "maxLength": 120 },
+        "serviceName": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 120 },
+        "location": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "assignedToUid": { "type": "string", "maxLength": 128 },
+        "assignedToName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Mission ouverte", "En cours", "En attente de solde", "Terminée", "Annulée"] },
+        "nextVisitDate": { "type": "string", "maxLength": 60 },
+        "provisionTotalUsd": { "type": "number" },
+        "provisionSpentUsd": { "type": "number" },
+        "feesUsd": { "type": "number" },
+        "balanceUsd": { "type": "number" },
+        "depositPaid": { "type": "boolean" },
+        "balancePaid": { "type": "boolean" },
+        "balancePaymentId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "referenceCode",
+        "clientEmail",
+        "clientName",
+        "serviceName",
+        "location",
+        "description",
+        "status",
+        "provisionTotalUsd",
+        "provisionSpentUsd",
+        "feesUsd",
+        "balanceUsd",
+        "depositPaid",
+        "balancePaid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MissionVisit": {
+      "title": "MissionVisit",
+      "description": "Dated field visit or milestone inside a mission.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "visitDate": { "type": "string", "maxLength": 60 },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 2000 },
+        "locationLabel": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["planned", "completed"] },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "visitDate", "summary", "status", "createdByUid", "createdAt"]
+    },
+    "MissionEvidence": {
+      "title": "MissionEvidence",
+      "description": "Field proof (photo, video link, receipt photo, or note) captured by team.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["photo", "video", "receipt_photo", "note"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "mediaDataUrl": { "type": "string", "maxLength": 500000 },
+        "capturedAt": { "type": "string", "maxLength": 60 },
+        "locationLabel": { "type": "string", "maxLength": 200 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "title", "capturedAt", "createdByUid", "createdAt"]
+    },
+    "MissionExpense": {
+      "title": "MissionExpense",
+      "description": "Expense deducted from the client provision with receipt.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 80 },
+        "amountUsd": { "type": "number" },
+        "receiptDataUrl": { "type": "string", "maxLength": 450000 },
+        "expenseDate": { "type": "string", "maxLength": 60 },
+        "validated": { "type": "boolean" },
+        "validatedByName": { "type": "string", "maxLength": 120 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "amountUsd", "expenseDate", "validated", "createdByUid", "createdAt"]
+    },
+    "MissionReport": {
+      "title": "MissionReport",
+      "description": "Structured mission report for PDF generation.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "visitDate": { "type": "string", "maxLength": 60 },
+        "operationsSummary": { "type": "string", "minLength": 5, "maxLength": 5000 },
+        "observations": { "type": "string", "maxLength": 3000 },
+        "conclusion": { "type": "string", "maxLength": 2000 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "validated": { "type": "boolean" },
+        "validatedByName": { "type": "string", "maxLength": 120 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "visitDate", "operationsSummary", "authorName", "validated", "createdByUid", "createdAt"]
+    },
+    "MissionMessage": {
+      "title": "MissionMessage",
+      "description": "Client-team communication thread bound to a mission.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "senderRole": { "type": "string", "enum": ["client", "coordinator", "operations_manager", "admin"] },
+        "body": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "senderName", "senderRole", "body", "createdAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Payment transaction, invoice, and receipt record (strictly hidden from coordinators and kinshasa contacts).",
+      "type": "object",
+      "properties": {
+        "receiptNumber": { "type": "string", "maxLength": 50 },
+        "invoiceNumber": { "type": "string", "maxLength": 50 },
+        "clientUid": { "type": "string", "maxLength": 128 },
+        "clientEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "clientName": { "type": "string", "maxLength": 120 },
+        "quoteId": { "type": "string", "maxLength": 128 },
+        "missionId": { "type": "string", "maxLength": 128 },
+        "subscriptionId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["deposit", "balance", "subscription"] },
+        "method": { "type": "string", "enum": ["paypal", "card_guest", "mobile_money_mpesa", "mobile_money_orange", "mobile_money_airtel", "bank_transfer"] },
+        "amountUsd": { "type": "number" },
+        "currencyPaid": { "type": "string", "enum": ["USD", "CDF"] },
+        "amountPaidOriginal": { "type": "number" },
+        "exchangeRateUsed": { "type": "number" },
+        "feesPortionUsd": { "type": "number" },
+        "provisionPortionUsd": { "type": "number" },
+        "providerReference": { "type": "string", "maxLength": 120 },
+        "transferProofNote": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending_verification", "awaiting_transfer_confirmation", "confirmed", "failed"] },
+        "isSandboxTest": { "type": "boolean" },
+        "confirmedByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "receiptNumber",
+        "invoiceNumber",
+        "clientUid",
+        "clientEmail",
+        "clientName",
+        "type",
+        "method",
+        "amountUsd",
+        "currencyPaid",
+        "amountPaidOriginal",
+        "exchangeRateUsed",
+        "feesPortionUsd",
+        "provisionPortionUsd",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Client monthly subscription record.",
+      "type": "object",
+      "properties": {
+        "clientUid": { "type": "string", "maxLength": 128 },
+        "clientEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "clientName": { "type": "string", "maxLength": 120 },
+        "planId": { "type": "string", "enum": ["essentiel", "serenite", "premium", "suivi_chantier"] },
+        "planName": { "type": "string", "maxLength": 100 },
+        "monthlyUsd": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "pending_payment", "cancellation_requested", "cancelled"] },
+        "nextBillingDate": { "type": "string", "maxLength": 60 },
+        "cancellationReason": { "type": "string", "maxLength": 500 },
+        "lastPaymentId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientUid", "clientEmail", "clientName", "planId", "planName", "monthlyUsd", "status", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified client review tied to a real completed mission with consent.",
+      "type": "object",
+      "properties": {
+        "missionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "country": { "type": "string", "maxLength": 100 },
+        "serviceName": { "type": "string", "maxLength": 160 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "consentToPublish": { "type": "boolean" },
+        "approvedByAdmin": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["missionId", "clientUid", "clientName", "rating", "comment", "consentToPublish", "approvedByAdmin", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification for clients, operational team, and administrators across requests, questions, missions, and transactions.",
+      "type": "object",
+      "properties": {
+        "audience": { "type": "string", "enum": ["client", "team", "admin"] },
+        "recipientUid": { "type": "string", "maxLength": 128 },
+        "recipientEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "type": {
+          "type": "string",
+          "enum": [
+            "new_request",
+            "contact_question",
+            "mission_message",
+            "quote_sent",
+            "quote_accepted",
+            "quote_refused",
+            "payment_received",
+            "wire_pending",
+            "subscription_created",
+            "subscription_cancel",
+            "visit_completed",
+            "report_available",
+            "expense_added",
+            "invoice_due",
+            "review_submitted"
+          ]
+        },
+        "category": { "type": "string", "enum": ["request", "question", "transaction", "mission"] },
+        "relatedEntityId": { "type": "string", "maxLength": 128 },
+        "relatedTab": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "maxLength": 180 },
+        "body": { "type": "string", "maxLength": 500 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientEmail", "type", "title", "body", "read", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable team audit log for compliance and security traceability.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "actorRole": { "type": "string", "maxLength": 50 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "entityType": { "type": "string", "maxLength": 60 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "actorRole", "action", "entityType", "summary", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Short inquiry sent from the public Contact page.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "language": { "type": "string", "enum": ["fr", "en"] },
+        "status": { "type": "string", "enum": ["new", "replied"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "language", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Client and staff user profiles."
+    },
+    "/users/{userId}/kinshasaContacts/{contactId}": {
+      "schema": { "$ref": "#/entities/KinshasaContact" },
+      "description": "Local Kinshasa contacts without payment visibility."
+    },
+    "/staffRoles/{userId}": {
+      "schema": { "$ref": "#/entities/StaffRole" },
+      "description": "Authoritative team roles managed exclusively by admins."
+    },
+    "/clientNotes/{clientId}": {
+      "schema": { "$ref": "#/entities/ClientInternalNote" },
+      "description": "Team-only internal client notes."
+    },
+    "/publicSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/PublicSetting" },
+      "description": "Public CMS settings and real-photo slots."
+    },
+    "/cmsArticles/{articleId}": {
+      "schema": { "$ref": "#/entities/CmsArticle" },
+      "description": "Public educational guides and video articles."
+    },
+    "/cmsFaqs/{faqId}": {
+      "schema": { "$ref": "#/entities/CmsFaq" },
+      "description": "Public bilingual FAQ items."
+    },
+    "/internalPricing/{itemId}": {
+      "schema": { "$ref": "#/entities/InternalPricingItem" },
+      "description": "Confidential internal pricing grid (Admin only)."
+    },
+    "/requests/{requestId}": {
+      "schema": { "$ref": "#/entities/ServiceRequest" },
+      "description": "Service requests submitted by visitors and clients."
+    },
+    "/quotes/{quoteId}": {
+      "schema": { "$ref": "#/entities/Quote" },
+      "description": "Custom quotes sent to clients."
+    },
+    "/missions/{missionId}": {
+      "schema": { "$ref": "#/entities/Mission" },
+      "description": "Client missions tracked in Kinshasa."
+    },
+    "/missions/{missionId}/visits/{visitId}": {
+      "schema": { "$ref": "#/entities/MissionVisit" },
+      "description": "Chronological visits for a mission."
+    },
+    "/missions/{missionId}/evidences/{evidenceId}": {
+      "schema": { "$ref": "#/entities/MissionEvidence" },
+      "description": "Field photos, videos, receipt photos, and notes."
+    },
+    "/missions/{missionId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/MissionExpense" },
+      "description": "Provision expenses with receipt proof."
+    },
+    "/missions/{missionId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/MissionReport" },
+      "description": "Mission reports exported as PDF."
+    },
+    "/missions/{missionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/MissionMessage" },
+      "description": "Mission-linked messages between client and team."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Payment records, invoices, and receipts (no coordinator access)."
+    },
+    "/subscriptions/{subscriptionId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "Client subscriptions (Essentiel, Sérénité, Premium, Suivi de chantier)."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Verified client testimonials with consent."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Workflow notifications for clients."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable team audit logs."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Short contact form messages."
+    }
+  }
+}
