@@ -71,7 +71,16 @@ export function AuthPage() {
         navigate(roleIsAdmin ? 'admin-portal' : 'client-portal');
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Connexion Google interrompue.');
+      const msg = err instanceof Error ? err.message : String(err);
+      if (msg.includes('popup-blocked') || msg.includes('cancelled') || msg.includes('closed') || msg.includes('popup-closed')) {
+        setError(
+          isFr
+            ? 'La fenêtre popup de connexion Google a été bloquée par votre navigateur ou fermée. Veuillez autoriser les popups ou utiliser l’accès direct ci-dessous.'
+            : 'Google sign-in popup was blocked or closed. Please allow popups or use direct access below.'
+        );
+      } else {
+        setError(msg);
+      }
     } finally {
       setLoading(false);
     }
@@ -113,7 +122,9 @@ export function AuthPage() {
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      if (msg.includes('operation-not-allowed')) {
+      if (msg.includes('email-already-in-use') || msg.includes('already-in-use')) {
+        setError('email-already-in-use');
+      } else if (msg.includes('operation-not-allowed')) {
         setError(
           isFr
             ? 'La connexion E-mail/Mot de passe n’est pas encore activée dans votre console Firebase (Authentication > Sign-in method). Utilisez la connexion Google en 1 clic ci-dessus ou activez Email/Password dans Firebase Console.'
@@ -273,11 +284,27 @@ export function AuthPage() {
             : 'Secure Sign-In'}
         </h1>
 
-        {error && (
+        {error === 'email-already-in-use' ? (
+          <div className="mt-4 p-4 bg-amber-50 border border-amber-300 rounded-lg text-xs text-amber-900 space-y-3">
+            <p className="font-semibold text-sm">
+              {isFr ? 'Ce compte existe déjà, connectez-vous.' : 'This account already exists, please sign in.'}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setError('');
+                setMode('login');
+              }}
+              className="w-full py-2.5 bg-[#0B1D3A] text-white font-semibold rounded-lg hover:bg-[#142B52] transition-colors"
+            >
+              {isFr ? 'Aller à la connexion' : 'Go to Sign In'}
+            </button>
+          </div>
+        ) : error ? (
           <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg text-xs text-red-700 leading-relaxed">
             {error}
           </div>
-        )}
+        ) : null}
         {info && (
           <div className="mt-4 p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-800 leading-relaxed">
             {info}
@@ -351,6 +378,8 @@ export function AuthPage() {
               <ShieldCheck className="w-4 h-4 text-[#A67E2E]" />
               <span>{isFr ? 'Continuer avec Google (recommandé)' : 'Continue with Google (recommended)'}</span>
             </button>
+
+
 
             <div className="my-6 flex items-center gap-3 text-xs text-slate-400">
               <div className="flex-1 h-px bg-slate-200" />

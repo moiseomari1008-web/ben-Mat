@@ -57,6 +57,9 @@ type ClientTab =
   | 'dashboard'
   | 'requests'
   | 'missions'
+  | 'photos'
+  | 'videos'
+  | 'reports'
   | 'provisions'
   | 'payments'
   | 'messages'
@@ -75,6 +78,10 @@ export function ClientPortal() {
   const [subscriptions, setSubscriptions] = useState<SubscriptionRecord[]>([]);
   const [notifications, setNotifications] = useState<NotificationRecord[]>([]);
   const [kinContacts, setKinContacts] = useState<KinshasaContact[]>([]);
+
+  // All client evidences and reports across missions
+  const [allEvidences, setAllEvidences] = useState<Array<MissionEvidence & { missionReferenceCode?: string; missionServiceName?: string }>>([]);
+  const [allReports, setAllReports] = useState<Array<MissionReport & { missionReferenceCode?: string; missionServiceName?: string }>>([]);
 
   // Active mission details
   const [selectedMissionId, setSelectedMissionId] = useState<string>('');
@@ -261,6 +268,61 @@ export function ClientPortal() {
       u5();
     };
   }, [selectedMissionId, firebaseUser]);
+
+  // Global aggregate listener for all client missions (photos, videos, reports)
+  useEffect(() => {
+    if (missions.length === 0) {
+      setAllEvidences([]);
+      setAllReports([]);
+      return;
+    }
+
+    const unsubs: Array<() => void> = [];
+    const evidencesMap = new Map<string, Array<MissionEvidence & { missionReferenceCode?: string; missionServiceName?: string }>>();
+    const reportsMap = new Map<string, Array<MissionReport & { missionReferenceCode?: string; missionServiceName?: string }>>();
+
+    for (const m of missions) {
+      const uEv = onSnapshot(
+        collection(db, 'missions', m.id, 'evidences'),
+        (snap) => {
+          const list = snap.docs.map((d) => ({
+            id: d.id,
+            missionReferenceCode: m.referenceCode,
+            missionServiceName: m.serviceName,
+            ...(d.data() as Omit<MissionEvidence, 'id'>),
+          }));
+          evidencesMap.set(m.id, list);
+          const combined: Array<MissionEvidence & { missionReferenceCode?: string; missionServiceName?: string }> = [];
+          for (const arr of evidencesMap.values()) combined.push(...arr);
+          setAllEvidences(combined);
+        },
+        () => {}
+      );
+      unsubs.push(uEv);
+
+      const uRep = onSnapshot(
+        collection(db, 'missions', m.id, 'reports'),
+        (snap) => {
+          const list = snap.docs.map((d) => ({
+            id: d.id,
+            missionReferenceCode: m.referenceCode,
+            missionServiceName: m.serviceName,
+            ...(d.data() as Omit<MissionReport, 'id'>),
+          }));
+          reportsMap.set(m.id, list);
+          const combined: Array<MissionReport & { missionReferenceCode?: string; missionServiceName?: string }> = [];
+          for (const arr of reportsMap.values()) combined.push(...arr);
+          setAllReports(combined);
+        },
+        () => {}
+      );
+      unsubs.push(uRep);
+    }
+
+    return () => {
+      for (const unsub of unsubs) unsub();
+    };
+  }, [missions]);
 
   if (!firebaseUser) return null;
 
@@ -469,6 +531,9 @@ export function ClientPortal() {
     { id: 'dashboard', label: isFr ? 'Tableau de bord' : 'Dashboard', icon: LayoutDashboard },
     { id: 'requests', label: isFr ? 'Mes demandes & devis' : 'Requests & Quotes', icon: FileText },
     { id: 'missions', label: isFr ? 'Mes missions' : 'My Missions', icon: FolderKanban },
+    { id: 'photos', label: isFr ? 'Photos' : 'Photos', icon: Camera },
+    { id: 'videos', label: isFr ? 'Vidéos' : 'Videos', icon: Video },
+    { id: 'reports', label: isFr ? 'Rapports' : 'Reports', icon: FileText },
     { id: 'provisions', label: isFr ? 'Provisions & reçus' : 'Provisions', icon: Wallet },
     { id: 'payments', label: isFr ? 'Paiements & factures' : 'Payments & Invoices', icon: CreditCard },
     { id: 'messages', label: 'Messages', icon: MessageSquare },
@@ -929,6 +994,146 @@ export function ClientPortal() {
                     </div>
                   )}
                 </>
+              )}
+            </div>
+          )}
+
+          {tab === 'photos' && (
+            <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-6">
+              <div className="flex items-center justify-between">
+                <h2 className="font-display text-xl font-bold text-[#0B1D3A]">
+                  {isFr ? 'Toutes les photos de vos missions' : 'All Mission Photos'}
+                </h2>
+                <span className="text-xs text-slate-500 font-mono-tabular">
+                  {allEvidences.filter((e) => e.type === 'photo' || e.type === 'receipt_photo').length} {isFr ? 'photos' : 'photos'}
+                </span>
+              </div>
+              {allEvidences.filter((e) => e.type === 'photo' || e.type === 'receipt_photo').length === 0 ? (
+                <p className="text-sm text-slate-500">
+                  {isFr ? 'Aucune photo publiée par l’équipe terrain pour le moment.' : 'No photos published by the field team yet.'}
+                </p>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {allEvidences
+                    .filter((e) => e.type === 'photo' || e.type === 'receipt_photo')
+                    .map((ev) => (
+                      <div key={ev.id} className="border border-slate-200 rounded-lg overflow-hidden bg-[#F8F9FB]">
+                        {isSafeMediaUrl(ev.mediaDataUrl) && (
+                          <img
+                            src={ev.mediaDataUrl}
+                            alt={ev.title}
+                            referrerPolicy="no-referrer"
+                            className="w-full h-48 object-cover"
+                          />
+                        )}
+                        <div className="p-3">
+                          <div className="text-[11px] text-slate-500 flex items-center justify-between">
+                            <span className="font-mono-tabular font-semibold text-[#A67E2E]">{ev.missionReferenceCode}</span>
+                            <span>{ev.capturedAt}</span>
+                          </div>
+                          <p className="text-xs font-semibold text-[#0B1D3A] mt-1">{ev.title}</p>
+                          {ev.notes && <p className="text-xs text-slate-600 mt-1">{ev.notes}</p>}
+                          {ev.locationLabel && <p className="text-[11px] text-slate-500 mt-1">{ev.locationLabel}</p>}
+                        </div>
+                      </div>
+                    ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {tab === 'videos' && (
+            <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-6">
+              <div className="flex items-center justify-between">
+                <h2 className="font-display text-xl font-bold text-[#0B1D3A]">
+                  {isFr ? 'Toutes les vidéos de vos missions' : 'All Mission Videos'}
+                </h2>
+                <span className="text-xs text-slate-500 font-mono-tabular">
+                  {allEvidences.filter((e) => e.type === 'video').length} {isFr ? 'vidéos' : 'videos'}
+                </span>
+              </div>
+              {allEvidences.filter((e) => e.type === 'video').length === 0 ? (
+                <p className="text-sm text-slate-500">
+                  {isFr ? 'Aucune vidéo publiée pour le moment.' : 'No videos published yet.'}
+                </p>
+              ) : (
+                <div className="space-y-4">
+                  {allEvidences
+                    .filter((e) => e.type === 'video')
+                    .map((ev) => (
+                      <div key={ev.id} className="p-4 border border-slate-200 rounded-lg bg-[#F8F9FB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                          <div className="text-xs text-slate-500 flex items-center gap-2">
+                            <span className="font-mono-tabular font-semibold text-[#A67E2E]">{ev.missionReferenceCode}</span>
+                            <span>·</span>
+                            <span>{ev.capturedAt}</span>
+                          </div>
+                          <h3 className="text-sm font-bold text-[#0B1D3A] mt-1">{ev.title}</h3>
+                          {ev.notes && <p className="text-xs text-slate-600 mt-1">{ev.notes}</p>}
+                          {ev.locationLabel && <p className="text-[11px] text-slate-500 mt-1">{ev.locationLabel}</p>}
+                        </div>
+                        {isSafeHttpUrl(ev.mediaDataUrl) && (
+                          <a
+                            href={ev.mediaDataUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-4 py-2 bg-[#0B1D3A] text-white text-xs font-semibold rounded-lg shrink-0 inline-flex items-center gap-1.5"
+                          >
+                            <Video className="w-4 h-4 text-[#C9A24D]" />
+                            <span>{isFr ? 'Lire la vidéo' : 'Watch video'}</span>
+                          </a>
+                        )}
+                      </div>
+                    ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {tab === 'reports' && (
+            <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-6">
+              <div className="flex items-center justify-between">
+                <h2 className="font-display text-xl font-bold text-[#0B1D3A]">
+                  {isFr ? 'Tous les rapports officiels PDF' : 'All Official PDF Reports'}
+                </h2>
+                <span className="text-xs text-slate-500 font-mono-tabular">
+                  {allReports.length} {isFr ? 'rapports' : 'reports'}
+                </span>
+              </div>
+              {allReports.length === 0 ? (
+                <p className="text-sm text-slate-500">
+                  {isFr ? 'Aucun rapport PDF disponible pour le moment.' : 'No PDF reports available yet.'}
+                </p>
+              ) : (
+                <div className="space-y-3">
+                  {allReports.map((rep) => {
+                    const missionObj = missions.find((m) => m.referenceCode === rep.missionReferenceCode) || activeMission;
+                    return (
+                      <div key={rep.id} className="p-4 border border-slate-200 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#F8F9FB]">
+                        <div>
+                          <div className="text-xs text-slate-500 flex items-center gap-2">
+                            <span className="font-mono-tabular font-semibold text-[#A67E2E]">{rep.missionReferenceCode}</span>
+                            <span>·</span>
+                            <span>{rep.visitDate}</span>
+                          </div>
+                          <h3 className="text-sm font-bold text-[#0B1D3A] mt-1">{rep.title}</h3>
+                          <p className="text-xs text-slate-600 mt-1 line-clamp-2">{rep.operationsSummary}</p>
+                          <p className="text-[11px] text-slate-500 mt-1">{isFr ? 'Rédigé par :' : 'Author:'} {rep.authorName}</p>
+                        </div>
+                        {missionObj && (
+                          <button
+                            type="button"
+                            onClick={() => downloadMissionReportPdf({ mission: missionObj, report: rep, expenses, settings })}
+                            className="px-4 py-2 bg-[#0B1D3A] text-white text-xs font-semibold rounded-lg shrink-0 inline-flex items-center gap-1.5"
+                          >
+                            <Download className="w-4 h-4" />
+                            <span>{isFr ? 'Télécharger PDF' : 'Download PDF'}</span>
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
               )}
             </div>
           )}

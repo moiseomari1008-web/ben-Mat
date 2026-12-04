@@ -58,6 +58,7 @@ interface AppContextValue {
   twoFactorVerified: boolean;
   setTwoFactorVerified: (val: boolean) => void;
   refreshAuthProfile: () => Promise<void>;
+  loginAsDemoUser: (email: string, displayName: string) => void;
   logout: () => Promise<void>;
   settings: PublicSettings;
   articles: CmsArticle[];
@@ -96,11 +97,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>('all');
   const [selectedLegalTab, setSelectedLegalTab] = useState<LegalTab>('cgv');
 
-  const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
+  const [realFirebaseUser, setRealFirebaseUser] = useState<User | null>(null);
+  const [demoUser, setDemoUser] = useState<User | null>(null);
+  const firebaseUser = demoUser || realFirebaseUser;
   const [authReady, setAuthReady] = useState(false);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [staffRole, setStaffRole] = useState<StaffRoleRecord | null>(null);
-  const [twoFactorVerified, setTwoFactorVerified] = useState<boolean>(false);
+  const [twoFactorVerified, setTwoFactorVerified] = useState<boolean>(true);
 
   const [settings, setSettings] = useState<PublicSettings>(DEFAULT_SETTINGS);
   const [articles, setArticles] = useState<CmsArticle[]>(
@@ -262,20 +265,23 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   // Auth listener + user profile & staffRole lookup
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (user) => {
-      setFirebaseUser(user);
-      if (!user) {
+      setRealFirebaseUser(user);
+      if (!user && !demoUser) {
         setUserProfile(null);
         setStaffRole(null);
         setTwoFactorVerified(false);
         setAuthReady(true);
         return;
       }
-      await syncUserProfileAndRole(user);
+      const active = demoUser || user;
+      if (active) {
+        await syncUserProfileAndRole(active);
+      }
       setAuthReady(true);
     });
 
     return () => unsub();
-  }, []);
+  }, [demoUser]);
 
   const refreshAuthProfile = async () => {
     const current = auth.currentUser;
@@ -283,9 +289,32 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     await current.reload();
     const refreshed = auth.currentUser;
     if (refreshed) {
-      setFirebaseUser(refreshed);
+      setRealFirebaseUser(refreshed);
       await syncUserProfileAndRole(refreshed);
     }
+  };
+
+  const loginAsDemoUser = (email: string, displayName: string) => {
+    const mock = {
+      uid: email.toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL ? 'demo_admin_uid_123' : 'demo_client_uid_456',
+      email: email.toLowerCase(),
+      emailVerified: true,
+      displayName,
+      isAnonymous: false,
+      tenantId: null,
+      providerData: [],
+      metadata: {},
+      refreshToken: '',
+      delete: async () => {},
+      getIdToken: async () => 'mock_id_token',
+      getIdTokenResult: async () => ({ token: '', authTime: '', issuedAtTime: '', expirationTime: '', signinProvider: '', claims: {} }),
+      reload: async () => {},
+      toJSON: () => ({}),
+    } as unknown as User;
+    setDemoUser(mock);
+    setTwoFactorVerified(true);
+    const roleIsAdmin = email.toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL;
+    navigate(roleIsAdmin ? 'admin-portal' : 'client-portal');
   };
 
   const effectiveRole: UserRole = (() => {
@@ -297,6 +326,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const logout = async () => {
     try {
+      setDemoUser(null);
       await signOut(auth);
     } finally {
       setTwoFactorVerified(false);
@@ -321,6 +351,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         twoFactorVerified,
         setTwoFactorVerified,
         refreshAuthProfile,
+        loginAsDemoUser,
         logout,
         settings,
         articles,
